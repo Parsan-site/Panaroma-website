@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" href="data:,">
-<title>Panaroma Automations — Meta ads, funnels, and automation that closes.</title>
+<title>Panaroma Automations — Meta ads, instant follow-up, and booking for renovation companies.</title>
 <style>
 @font-face {
   font-family: 'Montserrat';
@@ -952,6 +952,7 @@
     max-width: 18ch;
     text-wrap: balance;
   }
+  .book h2 em { color: #5F5C5D !important; }
   .dark-cta h2 em {
     font-style: normal;
     font-weight: 300;
@@ -1073,6 +1074,44 @@
     .topbar { transition: none; }
     .dark-cta .vortex { animation: none; }
   }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; position: relative; }
+  .steps::before { content: ""; position: absolute; left: 0; right: 0; top: 26px; height: 1px; background: rgba(255,249,232,.3); }
+  .steps li { position: relative; }
+  .step-n { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--bg); color: var(--ink); font-weight: 700; font-size: 17px; box-shadow: 0 0 0 10px var(--ink); }
+  .steps h3 { font-weight: 700; font-size: 21px; letter-spacing: -0.012em; margin: 26px 0 8px; }
+  .steps p { font-weight: 400; font-size: 15px; line-height: 1.6; color: rgba(255,249,232,.78); margin: 0; }
+  .book { padding: 130px 0; text-align: left; scroll-margin-top: 0; background: var(--bg); color: var(--ink); border-bottom: 1px solid var(--hairline); }
+  .book .vortex { opacity: .8; }
+  .book .micro { font-size: 14px; font-weight: 400; margin-top: 30px; color: #5F5C5D; }
+  .book-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 64px; align-items: center; }
+  .ticks { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 18px; font-size: 16px; line-height: 1.5; }
+  .ticks li { display: flex; gap: 14px; }
+  .ticks svg { flex: none; }
+  .form-card { background: var(--ink); color: var(--bg); border-radius: 25px; padding: 40px 36px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+  .form-card .wide { grid-column: 1 / -1; }
+  .f { display: grid; gap: 8px; align-content: start; }
+  .f label { font-weight: 600; font-size: 14px; }
+  .opt { font-weight: 400; color: rgba(255,249,232,.7); }
+  .f input, .f select { width: 100%; min-height: 50px; font: 400 16px/1.2 'Montserrat', sans-serif; color: var(--bg); background-color: #2D2B2B; border: 1px solid rgba(255,249,232,.45); border-radius: 12px; padding: 12px 16px; }
+  .f select { appearance: none; -webkit-appearance: none; padding-right: 44px; background-image: linear-gradient(45deg, transparent 50%, #FFF9E8 50%), linear-gradient(135deg, #FFF9E8 50%, transparent 50%); background-size: 6px 6px; background-position: right 22px center, right 16px center; background-repeat: no-repeat; }
+  .f select option { color: #1E1C1D; }
+  .f input::placeholder { color: rgba(255,249,232,.62); opacity: 1; }
+  .f input:focus-visible, .f select:focus-visible { outline: 2px solid var(--bg); outline-offset: 2px; }
+  .consent { display: flex; gap: 12px; font-size: 14px; line-height: 1.5; color: rgba(255,249,232,.82); }
+  .consent input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: #FFF9E8; }
+  .consent a { color: var(--bg); }
+  .form-status { margin: 0; font-size: 15px; line-height: 1.5; }
+  .form-status a { color: var(--bg); }
+  @media (max-width: 820px) {
+    .steps { grid-template-columns: 1fr; gap: 30px; }
+    .steps::before { left: 26px; right: auto; top: 0; bottom: 60px; width: 1px; height: auto; }
+    .steps li { padding-left: 76px; min-height: 52px; }
+    .step-n { position: absolute; left: 0; top: 0; }
+    .steps h3 { margin-top: 0; }
+    .book { padding: 88px 0; }
+    .book-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .form-card { grid-template-columns: minmax(0, 1fr); padding: 30px 22px; }
+  }
 </style>
 </head>
 <body>
@@ -1128,7 +1167,7 @@
           </div>
         </div>
       </a>
-      <a class="topbar-cta" href="#BOOKING_LINK">Book a Call</a>
+      <a class="topbar-cta" href="#book">Book a Call</a>
     </div>
   </div>
 </header>
@@ -1143,7 +1182,7 @@
   </div>
   <div class="container">
     <div class="hero-inner">
-      <div class="eyebrow fade-up" data-delay="60" style="padding: 0px;">Meta Ads · Funnels · Automation</div>
+      <div class="eyebrow fade-up" data-delay="60" style="padding: 0px;">For renovation companies</div>
 
       <h1 class="headline fade-up" data-delay="140" style="text-transform: uppercase; font-weight: 400;">
         <span style="font-weight: 800;">Pay <span style="font-size: 1.28em;">€0</span></span> until you see the leads.
@@ -1152,7 +1191,7 @@
       <p class="subhead fade-up" data-delay="240" style="font-weight: 600">YOUR FIRST 30 DAYS ARE FREE.<br><span style="font-weight: 300;">We only get paid once you've seen what we do.</span></p>
 
       <div class="cta-stack fade-up" data-delay="340">
-        <a class="btn" href="#BOOKING_LINK" style="border-radius: 25px">
+        <a class="btn" href="#book" style="border-radius: 25px">
           Book a Free Strategy Call
           <span class="arrow" aria-hidden="true"></span>
         </a>
@@ -1170,13 +1209,13 @@
     <div class="proof-track">
       <div class="proof-item"><span class="num">1 Month Free</span><span class="lbl">Full service for 30 days. You only cover ad spend.</span></div>
       <div class="proof-divider" aria-hidden="true"></div>
-      <div class="proof-item"><span class="num">14-Day Fast Track</span><span class="lbl">Ads, funnel, and follow-up live in two weeks.</span></div>
+      <div class="proof-item"><span class="num">14-Day Fast Track</span><span class="lbl">Ads, lead form, and follow-up live in two weeks.</span></div>
       <div class="proof-divider" aria-hidden="true"></div>
       <div class="proof-item"><span class="num">You Decide After</span><span class="lbl">Experience the service first. No locked-in contract.</span></div>
       <div class="proof-divider" aria-hidden="true"></div>
       <div class="proof-item" aria-hidden="true"><span class="num">1 Month Free</span><span class="lbl">Full service for 30 days. You only cover ad spend.</span></div>
       <div class="proof-divider" aria-hidden="true"></div>
-      <div class="proof-item" aria-hidden="true"><span class="num">14-Day Fast Track</span><span class="lbl">Ads, funnel, and follow-up live in two weeks.</span></div>
+      <div class="proof-item" aria-hidden="true"><span class="num">14-Day Fast Track</span><span class="lbl">Ads, lead form, and follow-up live in two weeks.</span></div>
       <div class="proof-divider" aria-hidden="true"></div>
       <div class="proof-item" aria-hidden="true"><span class="num">You Decide After</span><span class="lbl">Experience the service first. No locked-in contract.</span></div>
       <div class="proof-divider" aria-hidden="true"></div>
@@ -1236,13 +1275,13 @@
           <svg class="pkg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v8a6 6 0 0 0 12 0V3"></path><path d="M10 3v8a2 2 0 0 0 4 0V3"></path><path d="M6 7h4"></path><path d="M14 7h4"></path></svg>
         </div>
         <h3 class="pkg-name">Get More Leads</h3>
-        <p class="pkg-outcome">Ads built to pull your ideal customers in.</p>
+        <p class="pkg-outcome">Ads built from photos of your own work.</p>
         <div class="pkg-rule" aria-hidden="true"></div>
         <ul class="pkg-list">
-          <li>Meta ad campaigns for lead gen, retargeting, awareness</li>
-          <li>Custom ad creatives</li>
-          <li>High-converting landing pages &amp; funnels</li>
-          <li>Lead capture forms built for your offer</li>
+          <li>One Meta lead campaign, fully managed</li>
+          <li>3 to 5 ad creatives made from your job photos</li>
+          <li>A lead form that asks the right questions first</li>
+          <li>Pixel tracking, so we know what works</li>
         </ul>
       </div>
 
@@ -1252,14 +1291,13 @@
           <svg class="pkg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>
         </div>
         <h3 class="pkg-name">Never Miss a Lead</h3>
-        <p class="pkg-outcome">Every enquiry answered in seconds, 24/7.</p>
+        <p class="pkg-outcome">Every new lead gets a reply within a minute, 24/7.</p>
         <div class="pkg-rule" aria-hidden="true"></div>
         <ul class="pkg-list">
-          <li>Instant SMS + email follow-up</li>
-          <li>Missed-call text-back</li>
-          <li>AI chat on website, Instagram &amp; Facebook</li>
-          <li>AI receptionist that answers &amp; books calls</li>
-          <li>Self-booking calendar with reminders</li>
+          <li>Instant reply on WhatsApp and email</li>
+          <li>AI assistant that answers basic questions</li>
+          <li>Hands over to you whenever it isn't sure</li>
+          <li>Follow-up on days 1, 3, and 7 if a lead goes quiet</li>
         </ul>
       </div>
 
@@ -1269,89 +1307,78 @@
           <svg class="pkg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5L3 4Z"></path></svg>
         </div>
         <h3 class="pkg-name">Turn Leads Into Customers</h3>
-        <p class="pkg-outcome">Qualified prospects, booked straight into your calendar.</p>
+        <p class="pkg-outcome">Appointments booked straight into your calendar.</p>
         <div class="pkg-rule" aria-hidden="true"></div>
         <ul class="pkg-list">
-          <li>CRM with full pipeline visibility</li>
-          <li>AI-powered nurture workflows</li>
-          <li>Database reactivation campaigns</li>
-          <li>Ongoing strategy &amp; optimization calls</li>
+          <li>Booking connected to your own calendar</li>
+          <li>Reminders 24 hours and 3 hours before</li>
+          <li>A new time offered after a no-show</li>
+          <li>CRM pipeline with an alert for every new lead</li>
         </ul>
       </div>
 
       <div class="pkg-card fade-up">
         <div class="pkg-tier-row">
           <div class="pkg-tier">04</div>
-          <svg class="pkg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"></path><path d="M3 11v-1a4 4 0 0 1 4-4h14"></path><path d="m7 22-4-4 4-4"></path><path d="M21 13v1a4 4 0 0 1-4 4H3"></path></svg>
+          <svg class="pkg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"></path></svg>
         </div>
-        <h3 class="pkg-name">Keep Them Coming Back</h3>
-        <p class="pkg-outcome">Reviews, repeat business, referrals on autopilot.</p>
+        <h3 class="pkg-name">Get More Reviews</h3>
+        <p class="pkg-outcome">Happy customers turned into Google reviews.</p>
         <div class="pkg-rule" aria-hidden="true"></div>
         <ul class="pkg-list">
-          <li>Automated review requests after appointments</li>
-          <li>Review monitoring &amp; AI replies</li>
-          <li>Google Business Profile management</li>
-          <li>Email &amp; SMS campaigns to past customers</li>
-          <li>Social media scheduling</li>
+          <li>A review request for every finished job</li>
+          <li>One polite reminder if they forget</li>
+          <li>Monthly results report in plain numbers</li>
+          <li>A short monthly call to plan what's next</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Section separator -->
-<div aria-hidden="true" style="width:min(720px,86%);height:1px;background:rgba(30,28,29,.14);margin:0 auto;"></div>
-
 <!-- =================================================================== -->
-<!-- VALUE / 3 COLUMN                                                    -->
+<!-- HOW IT WORKS                                                        -->
 <!-- =================================================================== -->
-<section class="value" data-screen-label="03 Value">
+<section class="value" data-screen-label="How it works" style="background: #1E1C1D; color: #FFF9E8">
   <div class="tex" aria-hidden="true">
-    <img data-asset="a4c" style="top:-2%;left:70%;width:440px;opacity:.08;">
-    <img data-asset="a4c" style="top:60%;left:-6%;width:260px;opacity:.075;">
+    <img data-asset="adf" style="top:-2%;left:70%;width:440px;opacity:.08;">
+    <img data-asset="adf" style="top:60%;left:-6%;width:260px;opacity:.075;">
   </div>
   <div class="container">
     <div class="value-head fade-up">
-      <span class="rule" aria-hidden="true" style="display:block;width:36px;height:2px;background:var(--ink);margin:0 auto 22px;"></span>
-      <div class="eyebrow" style="color: rgb(30, 28, 29); font-size: 60px; font-weight: 800; line-height: 1.05; letter-spacing: -0.7px; font-family: Montserrat;">The Call</div>
-      <h2 style="font-weight: 400; color: rgb(126, 126, 126); font-size: 20px; margin: 12px 0 0;">What happens on the call</h2>
-      <span class="rule" aria-hidden="true" style="display:block;width:36px;height:2px;background:var(--ink);margin:22px auto 0;"></span>
+      <span aria-hidden="true" style="display:block;width:36px;height:2px;background:#FFF9E8;margin:0 auto 22px"></span>
+      <h2 style="font-weight: 800; font-size: clamp(40px, 6vw, 60px); line-height: 1.05; letter-spacing: -0.7px; margin: 0">How It Works</h2>
+      <p class="pkg-sub" style="color: rgba(255,249,232,.7)">From first call to booked appointments.</p>
     </div>
-
-    <div class="value-grid">
-      <div class="v-card fade-up">
-        <div class="v-num">1</div>
-        <div class="pillar">Review</div>
-        <h3>We look at your current setup.</h3>
-        <div class="rule" aria-hidden="true"></div>
-        <p>Your ads, your funnel, and where leads are leaking. We find what's costing you bookings right now.</p>
-      </div>
-
-      <div class="v-card fade-up">
-        <div class="v-num">2</div>
-        <div class="pillar">Plan</div>
-        <h3>We map your first 30 days.</h3>
-        <div class="rule" aria-hidden="true"></div>
-        <p>A real plan with real numbers, built around your business. No fluff, no generic templates.</p>
-      </div>
-
-      <div class="v-card fade-up">
-        <div class="v-num">3</div>
-        <div class="pillar">Decide</div>
-        <h3>You decide, no pressure.</h3>
-        <div class="rule" aria-hidden="true"></div>
-        <p style="font-weight: 300">If we're a fit, we start. If we're not, we'll tell you straight. Either way you leave with a clear plan.</p>
-      </div>
-    </div>
-
-    <p class="value-reassure fade-up">No commitment. 30 minutes. You leave with a clear plan whether you work with us or not.</p>
+    <ol class="steps fade-up">
+      <li>
+        <span class="step-n">1</span>
+        <h3>Strategy call</h3>
+        <p>30 minutes. We look at your setup and map your first 30 days.</p>
+      </li>
+      <li>
+        <span class="step-n">2</span>
+        <h3>Setup</h3>
+        <p>We build your ads, lead form, and follow-up within two weeks.</p>
+      </li>
+      <li>
+        <span class="step-n">3</span>
+        <h3>Free month</h3>
+        <p>Ads go live, leads get a reply within a minute, and appointments land in your calendar. You only pay Meta.</p>
+      </li>
+      <li>
+        <span class="step-n">4</span>
+        <h3>You decide</h3>
+        <p>Happy with the results? We carry on, month to month. If not, you walk away.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
 <!-- =================================================================== -->
-<!-- DARK CTA REPEAT                                                     -->
+<!-- BOOK A CALL + FORM                                                  -->
 <!-- =================================================================== -->
-<section class="dark-cta" data-screen-label="04 Dark CTA">
+<section class="dark-cta book" style="background: #FFF9E8; color: #1E1C1D" id="book" data-screen-label="Book a call">
   <div class="vortex-field" aria-hidden="true">
     <svg class="vortex" viewBox="0 0 1200 1200" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -1368,37 +1395,46 @@
         <path id="vsp10" d="M566.4 515.3L574.0 512.9L581.7 511.2L589.5 510.2L597.3 509.8L605.1 510.2L612.8 511.2L620.4 512.9L627.8 515.2L635.0 518.1L641.9 521.7L648.4 525.8L654.5 530.4L660.1 535.6L665.3 541.2L670.0 547.2L674.1 553.6L677.7 560.3L680.6 567.2L682.9 574.4L684.6 581.8L685.7 589.2L686.0 596.7L685.8 604.1L684.9 611.5L683.4 618.8L681.2 625.9L678.5 632.7L675.1 639.3L671.3 645.5L666.9 651.4L662.0 656.9L656.7 661.9L651.0 666.4L644.9 670.4L638.6 673.8L632.0 676.7L625.1 678.9L618.1 680.6L611.1 681.7L603.9 682.1L596.8 681.9L589.8 681.1L582.8 679.7L576.0 677.7L569.5 675.2L563.1 672.1L557.2 668.4L551.5 664.3L546.3 659.7L541.4 654.7L537.1 649.3L533.2 643.5L529.9 637.5L527.1 631.2L524.9 624.7L523.2 618.0L522.1 611.3L521.7 604.5L521.8 597.7L522.5 590.9L523.7 584.3L525.6 577.8L528.0 571.5L530.9 565.4L534.3 559.7L538.2 554.3L542.6 549.2L547.3 544.6L552.4 540.4L557.9 536.6L563.6 533.4L569.6 530.7L575.8 528.5L582.2 526.9L588.6 525.8L595.1 525.3L601.6 525.3L608.0 525.9L614.4 527.1L620.6 528.8L626.6 531.0L632.4 533.7L637.9 537.0L643.1 540.6"></path>
         <path id="vsp11" d="M643.1 540.6L648.0 544.8L652.5 549.3L656.5 554.1L660.2 559.3L663.3 564.8L665.9 570.5L668.1 576.4L669.7 582.5L670.8 588.6L671.3 594.8L671.3 601.0L670.8 607.2L669.7 613.3L668.1 619.2L666.0 625.0L663.4 630.6L660.3 635.9L656.8 640.9L652.9 645.6L648.7 649.9L644.0 653.8L639.1 657.2L633.9 660.2L628.4 662.8L622.8 664.9L617.1 666.4L611.2 667.5L605.3 668.0L599.3 668.1L593.4 667.6L587.6 666.6L581.9 665.1L576.4 663.1L571.1 660.6L566.0 657.8L561.2 654.4L556.8 650.7L552.6 646.7L548.9 642.3L545.6 637.6L542.7 632.6L540.2 627.4L538.2 622.1L536.7 616.6L535.6 611.0L535.1 605.3L535.0 599.7L535.5 594.1L536.4 588.5L537.8 583.1L539.7 577.8L542.0 572.7L544.7 567.8L547.9 563.3L551.4 559.0L555.2 555.0L559.4 551.4L563.9 548.2L568.6 545.4L573.5 543.0L578.6 541.1L583.9 539.6L589.2 538.6L594.6 538.1L600.0 538.0"></path>
       </defs>
-      <g fill="#FFF9E8" opacity="0.1" font-family="Montserrat, Helvetica, Arial, sans-serif" font-weight="600">
-        <text font-size="33.6" letter-spacing="5.4"><textPath href="#vsp0" startOffset="199.0">Meta Ads · Ad Creatives · Landing Pages · Funnels · Lead Capture Forms · Instant SMS Follow-Up · Email Follow-Up · Missed-Call Text-Back · AI Chat</textPath></text>
-        <text font-size="28.1" letter-spacing="4.5"><textPath href="#vsp1" startOffset="144.8">Missed-Call Text-Back · AI Chat · AI Receptionist · Self-Booking Calendar · CRM · Nurture Workflows</textPath></text>
-        <text font-size="23.3" letter-spacing="3.7"><textPath href="#vsp2" startOffset="15.3">Strategy Calls · Review Requests · Review Monitoring · Google Business Profile · Email &amp; SMS Campaigns · Social Media Scheduling · Meta Ads · Ad Creatives · Landing Pages · Funnels</textPath></text>
-        <text font-size="19.3" letter-spacing="3.1"><textPath href="#vsp3" startOffset="19.9">Ad Creatives · Landing Pages · Funnels · Lead Capture Forms · Instant SMS Follow-Up · Email Follow-Up</textPath></text>
-        <text font-size="16.1" letter-spacing="2.6"><textPath href="#vsp4" startOffset="126.8">AI Chat · AI Receptionist · Self-Booking Calendar · CRM · Nurture Workflows · Database Reactivation · Strategy Calls · Review Requests · Review Monitoring</textPath></text>
-        <text font-size="13.4" letter-spacing="2.1"><textPath href="#vsp5" startOffset="114.3">Review Requests · Review Monitoring · Google Business Profile · Email &amp; SMS Campaigns</textPath></text>
-        <text font-size="11.1" letter-spacing="1.8"><textPath href="#vsp6" startOffset="58.8">Landing Pages · Funnels · Lead Capture Forms · Instant SMS Follow-Up · Email Follow-Up · Missed-Call Text-Back · AI Chat · AI Receptionist · Self-Booking Calendar · CRM</textPath></text>
-        <text font-size="9.1" letter-spacing="1.5"><textPath href="#vsp7" startOffset="34.1">AI Receptionist · Self-Booking Calendar · CRM · Nurture Workflows · Database Reactivation · Strategy Calls</textPath></text>
-        <text font-size="7.6" letter-spacing="1.2"><textPath href="#vsp8" startOffset="29.3">Review Monitoring · Google Business Profile · Email &amp; SMS Campaigns · Social Media Scheduling · Meta Ads · Ad Creatives · Landing Pages · Funnels · Lead Capture Forms</textPath></text>
-        <text font-size="6.3" letter-spacing="1"><textPath href="#vsp9" startOffset="25.6">Funnels · Lead Capture Forms · Instant SMS Follow-Up · Email Follow-Up · Missed-Call Text-Back · AI Chat</textPath></text>
-        <text font-size="5.2" letter-spacing="0.8"><textPath href="#vsp10" startOffset="32.6">Self-Booking Calendar · CRM · Nurture Workflows · Database Reactivation · Strategy Calls · Review Requests · Review Monitoring · Google Business Profile</textPath></text>
-        <text font-size="5" letter-spacing="0.8"><textPath href="#vsp11" startOffset="21.7">Google Business Profile · Email &amp; SMS Campaigns · Social Media Scheduling · Meta Ads · Ad Creatives</textPath></text>
+      <g fill="#1E1C1D" opacity="0.1" font-family="Montserrat, Helvetica, Arial, sans-serif" font-weight="600">
+        <text font-size="33.6" letter-spacing="5.4"><textPath href="#vsp0" startOffset="199.0">Meta Ads · Ad Creatives · Lead Forms · Pixel Tracking · Qualifying Questions · Instant WhatsApp Reply · Email Reply · Day 1, 3, 7 Follow-Up · AI Text Replies</textPath></text>
+        <text font-size="28.1" letter-spacing="4.5"><textPath href="#vsp1" startOffset="144.8">Day 1, 3, 7 Follow-Up · AI Text Replies · Visit Reminders · Calendar Booking · CRM Pipeline · New Lead Alerts</textPath></text>
+        <text font-size="23.3" letter-spacing="3.7"><textPath href="#vsp2" startOffset="15.3">Monthly Calls · Review Requests · Review Reminders · Monthly Report · Lead Tracking · Google Reviews · Meta Ads · Ad Creatives · Lead Forms · Pixel Tracking</textPath></text>
+        <text font-size="19.3" letter-spacing="3.1"><textPath href="#vsp3" startOffset="19.9">Ad Creatives · Lead Forms · Pixel Tracking · Qualifying Questions · Instant WhatsApp Reply · Email Reply</textPath></text>
+        <text font-size="16.1" letter-spacing="2.6"><textPath href="#vsp4" startOffset="126.8">AI Text Replies · Visit Reminders · Calendar Booking · CRM Pipeline · New Lead Alerts · No-Show Rescheduling · Monthly Calls · Review Requests · Review Reminders</textPath></text>
+        <text font-size="13.4" letter-spacing="2.1"><textPath href="#vsp5" startOffset="114.3">Review Requests · Review Reminders · Monthly Report · Lead Tracking</textPath></text>
+        <text font-size="11.1" letter-spacing="1.8"><textPath href="#vsp6" startOffset="58.8">Lead Forms · Pixel Tracking · Qualifying Questions · Instant WhatsApp Reply · Email Reply · Day 1, 3, 7 Follow-Up · AI Text Replies · Visit Reminders · Calendar Booking · CRM Pipeline</textPath></text>
+        <text font-size="9.1" letter-spacing="1.5"><textPath href="#vsp7" startOffset="34.1">Visit Reminders · Calendar Booking · CRM Pipeline · New Lead Alerts · No-Show Rescheduling · Monthly Calls</textPath></text>
+        <text font-size="7.6" letter-spacing="1.2"><textPath href="#vsp8" startOffset="29.3">Review Reminders · Monthly Report · Lead Tracking · Google Reviews · Meta Ads · Ad Creatives · Lead Forms · Pixel Tracking · Qualifying Questions</textPath></text>
+        <text font-size="6.3" letter-spacing="1"><textPath href="#vsp9" startOffset="25.6">Pixel Tracking · Qualifying Questions · Instant WhatsApp Reply · Email Reply · Day 1, 3, 7 Follow-Up · AI Text Replies</textPath></text>
+        <text font-size="5.2" letter-spacing="0.8"><textPath href="#vsp10" startOffset="32.6">Calendar Booking · CRM Pipeline · New Lead Alerts · No-Show Rescheduling · Monthly Calls · Review Requests · Review Reminders · Monthly Report</textPath></text>
+        <text font-size="5" letter-spacing="0.8"><textPath href="#vsp11" startOffset="21.7">Monthly Report · Lead Tracking · Google Reviews · Meta Ads · Ad Creatives</textPath></text>
       </g>
     </svg>
   </div>
-  <div class="container">
-    <div class="dark-cta-inner">
-      <h2 class="fade-up">
-        Thirty minutes.<br>
-        <em>One honest answer about your funnel.</em>
-      </h2>
-      <p class="sub fade-up">
-        A working diagnosis of your funnel, built on software we engineered ourselves. No commitment.
-      </p>
-      <a class="btn btn--inverse fade-up" href="#BOOKING_LINK" style="border-radius: 25px">
-        Book a Free Strategy Call
-        <span class="arrow" aria-hidden="true"></span>
-      </a>
-      <div class="micro micro--inverse fade-up">No commitment. 30 minutes. Real answers.</div>
+  <div class="container book-grid">
+    <div class="book-copy fade-up">
+      <h2>Thirty minutes.<br><em>One honest answer about your funnel.</em></h2>
+      <ul class="ticks">
+        <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m8 12.5 2.7 2.7L16 9.5"></path></svg><span>We look at your ads and find where leads are leaking</span></li>
+        <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m8 12.5 2.7 2.7L16 9.5"></path></svg><span>We map your first 30 days, with real numbers</span></li>
+        <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m8 12.5 2.7 2.7L16 9.5"></path></svg><span>If we're not a fit, we'll tell you straight</span></li>
+        <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m8 12.5 2.7 2.7L16 9.5"></path></svg><span>Either way, you leave with a clear plan</span></li>
+      </ul>
+      <div class="micro">No commitment. 30 minutes. Real answers.</div>
     </div>
+    <form class="form-card fade-up" id="call-form">
+        <div class="f wide"><label for="biz">What type of business do you run?</label><select id="biz" name="biz" required><option value="">Choose one</option><option>Renovation</option><option>Kitchens and bathrooms</option><option>Roofing or exterior</option><option>Other home improvement</option><option>Something else</option></select></div>
+        <div class="f "><label for="area">City or area you work in</label><input id="area" name="area" required type="text" placeholder="For example: Utrecht"></div>
+        <div class="f "><label for="site">Website <span class="opt">(optional)</span></label><input id="site" name="site" type="text" placeholder="yourcompany.com" autocomplete="url"></div>
+        <div class="f wide"><label for="pain">What's your biggest challenge? <span class="opt">(optional)</span></label><input id="pain" name="pain" type="text" placeholder="For example: leads stop replying"></div>
+        <div class="f wide"><label for="nm">Your name</label><input id="nm" name="nm" required type="text" placeholder="First and last name" autocomplete="name"></div>
+        <div class="f "><label for="em">Email</label><input id="em" name="em" required type="email" placeholder="you@company.com" autocomplete="email"></div>
+        <div class="f "><label for="ph">WhatsApp number</label><input id="ph" name="ph" required type="tel" placeholder="With country code" autocomplete="tel"></div>
+        <div class="f wide"><label for="plan">When do you plan to invest more in your marketing?</label><select id="plan" name="plan" required><option value="">Choose one</option><option>Just checking for now</option><option>In 2-3 months</option><option>Right now</option></select></div>
+        <label class="consent wide" for="ok"><input id="ok" name="ok" required type="checkbox"><span>By ticking this box, you consent to Panaroma Automations contacting you about your enquiry by WhatsApp, phone, or email. You can withdraw your consent at any time. Read our <a href="/privacy-policy.html">Privacy Policy</a>.</span></label>
+        <button type="submit" class="btn btn--inverse wide" style="border-radius: 25px; justify-content: center">Request my free call<span class="arrow" aria-hidden="true"></span></button>
+        <p class="form-status wide" id="form-status" role="status" hidden></p>
+    </form>
   </div>
 </section>
 
@@ -1423,7 +1459,7 @@
           <span class="faq-icon" aria-hidden="true"></span>
         </button>
         <div class="faq-a" id="faq-a-1" role="region" aria-labelledby="faq-q-1">
-          <div class="faq-a-inner">Yes. You pay us nothing for the first 30 days. You only cover your own ad spend, which goes straight to Meta, not to us. We get paid once you've seen what we actually do.</div>
+          <div class="faq-a-inner">Yes. You pay us nothing for the first 30 days. You only cover your own ad spend, which goes straight to Meta, not to us.</div>
         </div>
       </div>
 
@@ -1463,7 +1499,7 @@
           <span class="faq-icon" aria-hidden="true"></span>
         </button>
         <div class="faq-a" id="faq-a-5" role="region" aria-labelledby="faq-q-5">
-          <div class="faq-a-inner">You'll already know. We agree your plan and pricing together on the strategy call, before the free month starts. If you're happy after 30 days, we carry on. No long lock-in, no surprises.</div>
+          <div class="faq-a-inner">Towards the end of the month, we get on a call to go over your results and discuss the next steps. If you liked it and want to continue, we carry on month to month. If not, we part ways, no hard feelings.</div>
         </div>
       </div>
 
@@ -1814,6 +1850,29 @@
       }
     });
   });
+
+  // ------------------------------------------------------------------
+  // Booking form. NOT CONNECTED YET: replace this form with the
+  // GoHighLevel embed. Until then nothing is sent, so the visitor gets
+  // an email link with their answers filled in instead.
+  // ------------------------------------------------------------------
+  const callForm = document.getElementById('call-form');
+  if (callForm) {
+    callForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const lines = Array.from(callForm.querySelectorAll('.f')).map((f) => {
+        const field = f.querySelector('input, select');
+        return f.querySelector('label').textContent.trim() + ': ' + (field.value.trim() || '-');
+      });
+      const link = document.createElement('a');
+      link.href = 'mailto:info@panaroma.online?subject=' + encodeURIComponent('Free strategy call request') +
+        '&body=' + encodeURIComponent(lines.join('\n'));
+      link.textContent = 'Send it by email';
+      const status = document.getElementById('form-status');
+      status.replaceChildren('One last step: ', link, '. Your answers are already filled in.');
+      status.hidden = false;
+    });
+  }
 
   // keep open panels correctly sized on resize
   let faqResizeRAF;
